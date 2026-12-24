@@ -2,6 +2,8 @@
 #include <stdio.h>
 #import <Metal/Metal.h>  // GPU API
 
+// compile with clang -fobjc-arc -framework Foundation -framework Metal run.m -o run
+
 int main(int argc, const char *argv[]) {
     @autoreleasepool {
         // Get the GPU device
@@ -29,27 +31,37 @@ int main(int argc, const char *argv[]) {
         id<MTLCommandBuffer> cmd = [queue commandBuffer]; // one batch of work to send to the GPU
         id<MTLComputeCommandEncoder> enc = [cmd computeCommandEncoder]; // the obj that writes the compute commands into the cmd buffer
 
-        // The kernel declares 15 buffer arguments
-        // In a real context, read them from a file written by Python (named after buffer index so we can match them)
+        // The GPU kernel declares 15 buffer arguments
         id<MTLBuffer> bufs[15];
-        // first buffer holds the number of cells
-        uint64_t n = 0;
-        bufs[0] = [dev newBufferWithBytes:&n length:sizeof(n) options:MTLResourceStorageModeShared];
 
-        // create empty buffers for the remaining arguments
-        for (int i = 1; i < 15; i++) {
-            bufs[i] = [dev newBufferWithLength:64 options:MTLResourceStorageModeShared];
+        for (int k = 0; k < 15; k++) {
+            NSString *path = [NSString stringWithFormat:@"device_buffs/buf%d.bin", k];
+            NSData *data = [NSData dataWithContentsOfFile:path];
+            // ----
+            // NSData is a block of bytes object
+            // data is a pointer to this object
+            // data.bytes is a pointer to the bytes
+            // data.length is the number of bytes
+            // ----
+            // If the path doesn't exist, data becomes a "pointer to nothing"
+            if (data == nil) {
+                printf("%s\n", path.UTF8String);
+                return 1;
+            }
+            bufs[k] = [dev newBufferWithBytes:data.bytes length:data.length options:MTLResourceStorageModeShared];
         }
 
-        float *out = (float *)bufs[14].contents;
-        int n_vals = bufs[14].length / sizeof(float); // how many floats fit in this buffer
-        for (int i = 0; i < n_vals; i++) {
-            out[i] = 1.5f;
-            // *(out + i) = 1.5f;
-        }
+        // Get the number of cells from the first buffer
+        // This also corresponds to the number of threads we need
+        // ----
+        // bufs[0].contents returns the addres of the first byte of buffer 0
+        // as a pointer of unknown type (void *)
+        // cast that pointer to type uint54_t 
+        // deference it with *
+        uint64_t n = *(uint64_t *)bufs[0].contents;
+        
         
         // bind buffers to the kernel argument slots
-        // this is what fills [buffer(i)] in the kernel
         for (int i = 0; i < 15; i++) {
             [enc setBuffer:bufs[i] offset:0 atIndex:i];
         }
@@ -76,6 +88,8 @@ int main(int argc, const char *argv[]) {
         }
 
         // Check results
+        float *out = (float *)bufs[14].contents; // view buffer 14's memory as floats
+        int n_vals = bufs[14].length / sizeof(float);
         for (int i = 0; i < n_vals; i++) {
             printf("%f\n", out[i]);
         }
