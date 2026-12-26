@@ -1,4 +1,4 @@
-spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0, [Int64, Shader, Matrix], [SPV_KHR_storage_buffer_storage_class]> attributes {spirv.target_env = #spirv.target_env<#spirv.vce<v1.3, [Shader, Int64, Float64], [SPV_KHR_storage_buffer_storage_class]>, #spirv.resource_limits<>>} {
+spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0, [Shader, Int64, AtomicFloat32AddEXT, Matrix], [SPV_KHR_storage_buffer_storage_class, SPV_EXT_shader_atomic_float_add]> attributes {spirv.target_env = #spirv.target_env<#spirv.vce<v1.3, [Shader, Int64, AtomicFloat32AddEXT], [SPV_KHR_storage_buffer_storage_class, SPV_EXT_shader_atomic_float_add]>, #spirv.resource_limits<>>} {
     spirv.GlobalVariable @__builtin__LocalInvocationId__ built_in("LocalInvocationId") : !spirv.ptr<vector<3xi32>, Input>
     spirv.GlobalVariable @__builtin__WorkgroupId__ built_in("WorkgroupId") : !spirv.ptr<vector<3xi32>, Input>
     spirv.GlobalVariable @imp_kernel_kernel_arg_0 bind(0, 0) : !spirv.ptr<!spirv.struct<(i64 [0])>, StorageBuffer>
@@ -16,7 +16,7 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
     spirv.GlobalVariable @imp_kernel_kernel_arg_12 bind(0, 12) : !spirv.ptr<!spirv.struct<(!spirv.rtarray<i32, stride=4> [0])>, StorageBuffer>
     spirv.GlobalVariable @imp_kernel_kernel_arg_13 bind(0, 13) : !spirv.ptr<!spirv.struct<(!spirv.rtarray<i32, stride=4> [0])>, StorageBuffer>
     spirv.GlobalVariable @imp_kernel_kernel_arg_14 bind(0, 14) : !spirv.ptr<!spirv.struct<(!spirv.rtarray<f32, stride=4> [0])>, StorageBuffer>
-    spirv.func @imp_kernel_kernel() "None" attributes {known_block_size = array<i32: 128, 1, 1>, workgroup_attributions = 0 : i64} {
+    spirv.func @imp_kernel_kernel() "None" attributes {known_block_size = array<i32: 128, 1, 1>} {
       %imp_kernel_kernel_arg_0_addr = spirv.mlir.addressof @imp_kernel_kernel_arg_0 : !spirv.ptr<!spirv.struct<(i64 [0])>, StorageBuffer>
       %cst0_i32 = spirv.Constant 0 : i32
       %0 = spirv.AccessChain %imp_kernel_kernel_arg_0_addr[%cst0_i32] : !spirv.ptr<!spirv.struct<(i64 [0])>, StorageBuffer>, i32 -> !spirv.ptr<i64, StorageBuffer>
@@ -35,6 +35,19 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
       %imp_kernel_kernel_arg_12_addr = spirv.mlir.addressof @imp_kernel_kernel_arg_12 : !spirv.ptr<!spirv.struct<(!spirv.rtarray<i32, stride=4> [0])>, StorageBuffer>
       %imp_kernel_kernel_arg_13_addr = spirv.mlir.addressof @imp_kernel_kernel_arg_13 : !spirv.ptr<!spirv.struct<(!spirv.rtarray<i32, stride=4> [0])>, StorageBuffer>
       %imp_kernel_kernel_arg_14_addr = spirv.mlir.addressof @imp_kernel_kernel_arg_14 : !spirv.ptr<!spirv.struct<(!spirv.rtarray<f32, stride=4> [0])>, StorageBuffer>
+      %2 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %3 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %4 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>
+      %5 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %6 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %7 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %8 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %9 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %10 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %11 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>
+      %12 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %13 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>
+      %14 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
       %cst_f32 = spirv.Constant 0.000000e+00 : f32
       %cst_f32_0 = spirv.Constant -1.000000e+00 : f32
       %cst2_i32 = spirv.Constant 2 : i32
@@ -53,133 +66,120 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
       %cst0_i64 = spirv.Constant 0 : i64
       %cst_f32_3 = spirv.Constant 0.946930646 : f32
       %__builtin__WorkgroupId___addr = spirv.mlir.addressof @__builtin__WorkgroupId__ : !spirv.ptr<vector<3xi32>, Input>
-      %2 = spirv.Load "Input" %__builtin__WorkgroupId___addr : vector<3xi32>
-      %3 = spirv.CompositeExtract %2[0 : i32] : vector<3xi32>
-      %4 = spirv.UConvert %3 : i32 to i64
+      %15 = spirv.Load "Input" %__builtin__WorkgroupId___addr : vector<3xi32>
+      %16 = spirv.CompositeExtract %15[0 : i32] : vector<3xi32>
+      %17 = spirv.UConvert %16 : i32 to i64
       %__builtin__LocalInvocationId___addr = spirv.mlir.addressof @__builtin__LocalInvocationId__ : !spirv.ptr<vector<3xi32>, Input>
-      %5 = spirv.Load "Input" %__builtin__LocalInvocationId___addr : vector<3xi32>
-      %6 = spirv.CompositeExtract %5[0 : i32] : vector<3xi32>
-      %7 = spirv.UConvert %6 : i32 to i64
-      %8 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
-      %9 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
-      %10 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>
+      %18 = spirv.Load "Input" %__builtin__LocalInvocationId___addr : vector<3xi32>
+      %19 = spirv.CompositeExtract %18[0 : i32] : vector<3xi32>
+      %20 = spirv.UConvert %19 : i32 to i64
       %cst0_i64_4 = spirv.Constant 0 : i64
       %cst0_i64_5 = spirv.Constant 0 : i64
       %cst1_i64_6 = spirv.Constant 1 : i64
-      %11 = spirv.AccessChain %10[%cst0_i64_4, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %11, %cst_f32_3 : f32
+      %21 = spirv.AccessChain %4[%cst0_i64_4, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %21, %cst_f32_3 : f32
       %cst0_i64_7 = spirv.Constant 0 : i64
       %cst0_i64_8 = spirv.Constant 0 : i64
       %cst1_i64_9 = spirv.Constant 1 : i64
-      %12 = spirv.AccessChain %10[%cst0_i64_7, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %12, %cst_f32_2 : f32
+      %22 = spirv.AccessChain %4[%cst0_i64_7, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %22, %cst_f32_2 : f32
       %cst0_i64_10 = spirv.Constant 0 : i64
       %cst0_i64_11 = spirv.Constant 0 : i64
       %cst1_i64_12 = spirv.Constant 1 : i64
-      %13 = spirv.AccessChain %10[%cst0_i64_10, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %13, %cst_f32_2 : f32
+      %23 = spirv.AccessChain %4[%cst0_i64_10, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %23, %cst_f32_2 : f32
       %cst0_i64_13 = spirv.Constant 0 : i64
       %cst0_i64_14 = spirv.Constant 0 : i64
       %cst1_i64_15 = spirv.Constant 1 : i64
-      %14 = spirv.AccessChain %10[%cst0_i64_13, %cst3_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %14, %cst_f32_2 : f32
+      %24 = spirv.AccessChain %4[%cst0_i64_13, %cst3_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %24, %cst_f32_2 : f32
       %cst0_i64_16 = spirv.Constant 0 : i64
       %cst0_i64_17 = spirv.Constant 0 : i64
       %cst1_i64_18 = spirv.Constant 1 : i64
-      %15 = spirv.AccessChain %10[%cst0_i64_16, %cst4_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %15, %cst_f32_2 : f32
+      %25 = spirv.AccessChain %4[%cst0_i64_16, %cst4_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %25, %cst_f32_2 : f32
       %cst0_i64_19 = spirv.Constant 0 : i64
       %cst0_i64_20 = spirv.Constant 0 : i64
       %cst1_i64_21 = spirv.Constant 1 : i64
-      %16 = spirv.AccessChain %10[%cst0_i64_19, %cst5_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %16, %cst_f32_3 : f32
+      %26 = spirv.AccessChain %4[%cst0_i64_19, %cst5_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %26, %cst_f32_3 : f32
       %cst0_i64_22 = spirv.Constant 0 : i64
       %cst0_i64_23 = spirv.Constant 0 : i64
       %cst1_i64_24 = spirv.Constant 1 : i64
-      %17 = spirv.AccessChain %10[%cst0_i64_22, %cst6_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %17, %cst_f32_2 : f32
+      %27 = spirv.AccessChain %4[%cst0_i64_22, %cst6_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %27, %cst_f32_2 : f32
       %cst0_i64_25 = spirv.Constant 0 : i64
       %cst0_i64_26 = spirv.Constant 0 : i64
       %cst1_i64_27 = spirv.Constant 1 : i64
-      %18 = spirv.AccessChain %10[%cst0_i64_25, %cst7_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %18, %cst_f32_3 : f32
+      %28 = spirv.AccessChain %4[%cst0_i64_25, %cst7_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %28, %cst_f32_3 : f32
       %cst0_i64_28 = spirv.Constant 0 : i64
       %cst0_i64_29 = spirv.Constant 0 : i64
       %cst1_i64_30 = spirv.Constant 1 : i64
-      %19 = spirv.AccessChain %10[%cst0_i64_28, %cst8_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %19, %cst_f32_2 : f32
-      %20 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
-      %21 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %29 = spirv.AccessChain %4[%cst0_i64_28, %cst8_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %29, %cst_f32_2 : f32
       %cst0_i64_31 = spirv.Constant 0 : i64
       %cst0_i64_32 = spirv.Constant 0 : i64
       %cst1_i64_33 = spirv.Constant 1 : i64
-      %22 = spirv.AccessChain %21[%cst0_i64_31, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %22, %cst_f32_2 : f32
+      %30 = spirv.AccessChain %6[%cst0_i64_31, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %30, %cst_f32_2 : f32
       %cst0_i64_34 = spirv.Constant 0 : i64
       %cst0_i64_35 = spirv.Constant 0 : i64
       %cst1_i64_36 = spirv.Constant 1 : i64
-      %23 = spirv.AccessChain %21[%cst0_i64_34, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %23, %cst_f32_3 : f32
+      %31 = spirv.AccessChain %6[%cst0_i64_34, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %31, %cst_f32_3 : f32
       %cst0_i64_37 = spirv.Constant 0 : i64
       %cst0_i64_38 = spirv.Constant 0 : i64
       %cst1_i64_39 = spirv.Constant 1 : i64
-      %24 = spirv.AccessChain %21[%cst0_i64_37, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %24, %cst_f32_2 : f32
-      %25 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %32 = spirv.AccessChain %6[%cst0_i64_37, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %32, %cst_f32_2 : f32
       %cst0_i64_40 = spirv.Constant 0 : i64
       %cst0_i64_41 = spirv.Constant 0 : i64
       %cst1_i64_42 = spirv.Constant 1 : i64
-      %26 = spirv.AccessChain %25[%cst0_i64_40, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %26, %cst_f32_2 : f32
+      %33 = spirv.AccessChain %7[%cst0_i64_40, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %33, %cst_f32_2 : f32
       %cst0_i64_43 = spirv.Constant 0 : i64
       %cst0_i64_44 = spirv.Constant 0 : i64
       %cst1_i64_45 = spirv.Constant 1 : i64
-      %27 = spirv.AccessChain %25[%cst0_i64_43, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %27, %cst_f32_2 : f32
+      %34 = spirv.AccessChain %7[%cst0_i64_43, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %34, %cst_f32_2 : f32
       %cst0_i64_46 = spirv.Constant 0 : i64
       %cst0_i64_47 = spirv.Constant 0 : i64
       %cst1_i64_48 = spirv.Constant 1 : i64
-      %28 = spirv.AccessChain %25[%cst0_i64_46, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %28, %cst_f32_3 : f32
-      %29 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %35 = spirv.AccessChain %7[%cst0_i64_46, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %35, %cst_f32_3 : f32
       %cst0_i64_49 = spirv.Constant 0 : i64
       %cst0_i64_50 = spirv.Constant 0 : i64
       %cst1_i64_51 = spirv.Constant 1 : i64
-      %30 = spirv.AccessChain %29[%cst0_i64_49, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %30, %cst_f32_3 : f32
+      %36 = spirv.AccessChain %8[%cst0_i64_49, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %36, %cst_f32_3 : f32
       %cst0_i64_52 = spirv.Constant 0 : i64
       %cst0_i64_53 = spirv.Constant 0 : i64
       %cst1_i64_54 = spirv.Constant 1 : i64
-      %31 = spirv.AccessChain %29[%cst0_i64_52, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %31, %cst_f32_2 : f32
+      %37 = spirv.AccessChain %8[%cst0_i64_52, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %37, %cst_f32_2 : f32
       %cst0_i64_55 = spirv.Constant 0 : i64
       %cst0_i64_56 = spirv.Constant 0 : i64
       %cst1_i64_57 = spirv.Constant 1 : i64
-      %32 = spirv.AccessChain %29[%cst0_i64_55, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %32, %cst_f32_2 : f32
-      %33 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
+      %38 = spirv.AccessChain %8[%cst0_i64_55, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %38, %cst_f32_2 : f32
       %cst0_i64_58 = spirv.Constant 0 : i64
       %cst0_i64_59 = spirv.Constant 0 : i64
       %cst1_i64_60 = spirv.Constant 1 : i64
-      %34 = spirv.AccessChain %33[%cst0_i64_58, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %34, %cst_f32_1 : f32
+      %39 = spirv.AccessChain %9[%cst0_i64_58, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %39, %cst_f32_1 : f32
       %cst0_i64_61 = spirv.Constant 0 : i64
       %cst0_i64_62 = spirv.Constant 0 : i64
       %cst1_i64_63 = spirv.Constant 1 : i64
-      %35 = spirv.AccessChain %33[%cst0_i64_61, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %35, %cst_f32_1 : f32
+      %40 = spirv.AccessChain %9[%cst0_i64_61, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %40, %cst_f32_1 : f32
       %cst0_i64_64 = spirv.Constant 0 : i64
       %cst0_i64_65 = spirv.Constant 0 : i64
       %cst1_i64_66 = spirv.Constant 1 : i64
-      %36 = spirv.AccessChain %33[%cst0_i64_64, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
-      spirv.Store "Function" %36, %cst_f32_1 : f32
-      %37 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
-      %38 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>
-      %39 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
-      %40 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>
-      %41 = spirv.Variable : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>
-      %42 = spirv.IMul %4, %cst128_i64 : i64
-      %43 = spirv.IAdd %42, %7 : i64
+      %41 = spirv.AccessChain %9[%cst0_i64_64, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+      spirv.Store "Function" %41, %cst_f32_1 : f32
+      %42 = spirv.IMul %17, %cst128_i64 : i64
+      %43 = spirv.IAdd %42, %20 : i64
       %44 = spirv.ULessThan %43, %1 : i64
       spirv.mlir.selection {
         spirv.BranchConditional %44, ^bb1, ^bb2
@@ -233,7 +233,7 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_103 = spirv.Constant 0 : i64
           %cst0_i64_104 = spirv.Constant 0 : i64
           %cst1_i64_105 = spirv.Constant 1 : i64
-          %92 = spirv.AccessChain %41[%cst0_i64_103, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %92 = spirv.AccessChain %14[%cst0_i64_103, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %92, %91 : f32
           %93 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%93 : i64)
@@ -296,7 +296,7 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
             %cst0_i64_106 = spirv.Constant 0 : i64
             %cst0_i64_107 = spirv.Constant 0 : i64
             %cst1_i64_108 = spirv.Constant 1 : i64
-            %102 = spirv.AccessChain %40[%cst0_i64_106, %97] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+            %102 = spirv.AccessChain %13[%cst0_i64_106, %97] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
             spirv.Store "Function" %102, %101 : f32
             %103 = spirv.IAdd %94, %cst1_i64 : i64
             spirv.Branch ^bb1(%103 : i64)
@@ -323,12 +323,12 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_91 = spirv.Constant 0 : i64
           %cst0_i64_92 = spirv.Constant 0 : i64
           %cst1_i64_93 = spirv.Constant 1 : i64
-          %79 = spirv.AccessChain %41[%cst0_i64_91, %78] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %79 = spirv.AccessChain %14[%cst0_i64_91, %78] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %80 = spirv.Load "Function" %79 : f32
           %cst0_i64_94 = spirv.Constant 0 : i64
           %cst0_i64_95 = spirv.Constant 0 : i64
           %cst1_i64_96 = spirv.Constant 1 : i64
-          %81 = spirv.AccessChain %39[%cst0_i64_94, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %81 = spirv.AccessChain %12[%cst0_i64_94, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %81, %80 : f32
           %82 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%82 : i64)
@@ -360,12 +360,12 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
             %cst0_i64_91 = spirv.Constant 0 : i64
             %cst0_i64_92 = spirv.Constant 0 : i64
             %cst1_i64_93 = spirv.Constant 1 : i64
-            %86 = spirv.AccessChain %40[%cst0_i64_91, %85] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+            %86 = spirv.AccessChain %13[%cst0_i64_91, %85] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
             %87 = spirv.Load "Function" %86 : f32
             %cst0_i64_94 = spirv.Constant 0 : i64
             %cst0_i64_95 = spirv.Constant 0 : i64
             %cst1_i64_96 = spirv.Constant 1 : i64
-            %88 = spirv.AccessChain %38[%cst0_i64_94, %80] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+            %88 = spirv.AccessChain %11[%cst0_i64_94, %80] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
             spirv.Store "Function" %88, %87 : f32
             %89 = spirv.IAdd %77, %cst1_i64 : i64
             spirv.Branch ^bb1(%89 : i64)
@@ -380,38 +380,38 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
         %cst0_i64_70 = spirv.Constant 0 : i64
         %cst0_i64_71 = spirv.Constant 0 : i64
         %cst1_i64_72 = spirv.Constant 1 : i64
-        %51 = spirv.AccessChain %38[%cst0_i64_70, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+        %51 = spirv.AccessChain %11[%cst0_i64_70, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
         %52 = spirv.Load "Function" %51 : f32
         %53 = spirv.FMul %52, %cst_f32_0 : f32
         %cst0_i64_73 = spirv.Constant 0 : i64
         %cst0_i64_74 = spirv.Constant 0 : i64
         %cst1_i64_75 = spirv.Constant 1 : i64
-        %54 = spirv.AccessChain %38[%cst0_i64_73, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+        %54 = spirv.AccessChain %11[%cst0_i64_73, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
         %55 = spirv.Load "Function" %54 : f32
         %56 = spirv.FMul %55, %cst_f32_0 : f32
         %cst0_i64_76 = spirv.Constant 0 : i64
         %cst0_i64_77 = spirv.Constant 0 : i64
         %cst1_i64_78 = spirv.Constant 1 : i64
-        %57 = spirv.AccessChain %38[%cst0_i64_76, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+        %57 = spirv.AccessChain %11[%cst0_i64_76, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
         %58 = spirv.Load "Function" %57 : f32
         %59 = spirv.FAdd %53, %58 : f32
         %cst0_i64_79 = spirv.Constant 0 : i64
         %cst0_i64_80 = spirv.Constant 0 : i64
         %cst1_i64_81 = spirv.Constant 1 : i64
-        %60 = spirv.AccessChain %38[%cst0_i64_79, %cst5_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+        %60 = spirv.AccessChain %11[%cst0_i64_79, %cst5_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
         %61 = spirv.Load "Function" %60 : f32
         %62 = spirv.FAdd %56, %61 : f32
         %63 = spirv.FMul %59, %62 : f32
         %cst0_i64_82 = spirv.Constant 0 : i64
         %cst0_i64_83 = spirv.Constant 0 : i64
         %cst1_i64_84 = spirv.Constant 1 : i64
-        %64 = spirv.AccessChain %38[%cst0_i64_82, %cst4_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+        %64 = spirv.AccessChain %11[%cst0_i64_82, %cst4_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
         %65 = spirv.Load "Function" %64 : f32
         %66 = spirv.FAdd %53, %65 : f32
         %cst0_i64_85 = spirv.Constant 0 : i64
         %cst0_i64_86 = spirv.Constant 0 : i64
         %cst1_i64_87 = spirv.Constant 1 : i64
-        %67 = spirv.AccessChain %38[%cst0_i64_85, %cst3_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+        %67 = spirv.AccessChain %11[%cst0_i64_85, %cst3_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<6 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
         %68 = spirv.Load "Function" %67 : f32
         %69 = spirv.FAdd %56, %68 : f32
         %70 = spirv.FMul %66, %69 : f32
@@ -427,41 +427,41 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_88 = spirv.Constant 0 : i64
           %cst0_i64_89 = spirv.Constant 0 : i64
           %cst1_i64_90 = spirv.Constant 1 : i64
-          %76 = spirv.AccessChain %33[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %76 = spirv.AccessChain %9[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %77 = spirv.Load "Function" %76 : f32
           %78 = spirv.FMul %77, %73 : f32
           %cst0_i64_91 = spirv.Constant 0 : i64
           %cst0_i64_92 = spirv.Constant 0 : i64
           %cst1_i64_93 = spirv.Constant 1 : i64
-          %79 = spirv.AccessChain %29[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %79 = spirv.AccessChain %8[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %80 = spirv.Load "Function" %79 : f32
           %cst0_i64_94 = spirv.Constant 0 : i64
           %cst0_i64_95 = spirv.Constant 0 : i64
           %cst1_i64_96 = spirv.Constant 1 : i64
-          %81 = spirv.AccessChain %39[%cst0_i64_94, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %81 = spirv.AccessChain %12[%cst0_i64_94, %cst0_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %82 = spirv.Load "Function" %81 : f32
           %83 = spirv.FMul %80, %82 : f32
           %cst0_i64_97 = spirv.Constant 0 : i64
           %cst0_i64_98 = spirv.Constant 0 : i64
           %cst1_i64_99 = spirv.Constant 1 : i64
-          %84 = spirv.AccessChain %25[%cst0_i64_97, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %84 = spirv.AccessChain %7[%cst0_i64_97, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %85 = spirv.Load "Function" %84 : f32
           %cst0_i64_100 = spirv.Constant 0 : i64
           %cst0_i64_101 = spirv.Constant 0 : i64
           %cst1_i64_102 = spirv.Constant 1 : i64
-          %86 = spirv.AccessChain %39[%cst0_i64_100, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %86 = spirv.AccessChain %12[%cst0_i64_100, %cst1_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %87 = spirv.Load "Function" %86 : f32
           %88 = spirv.FMul %85, %87 : f32
           %89 = spirv.FAdd %83, %88 : f32
           %cst0_i64_103 = spirv.Constant 0 : i64
           %cst0_i64_104 = spirv.Constant 0 : i64
           %cst1_i64_105 = spirv.Constant 1 : i64
-          %90 = spirv.AccessChain %21[%cst0_i64_103, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %90 = spirv.AccessChain %6[%cst0_i64_103, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %91 = spirv.Load "Function" %90 : f32
           %cst0_i64_106 = spirv.Constant 0 : i64
           %cst0_i64_107 = spirv.Constant 0 : i64
           %cst1_i64_108 = spirv.Constant 1 : i64
-          %92 = spirv.AccessChain %39[%cst0_i64_106, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %92 = spirv.AccessChain %12[%cst0_i64_106, %cst2_i64] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %93 = spirv.Load "Function" %92 : f32
           %94 = spirv.FMul %91, %93 : f32
           %95 = spirv.FAdd %89, %94 : f32
@@ -469,7 +469,7 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_109 = spirv.Constant 0 : i64
           %cst0_i64_110 = spirv.Constant 0 : i64
           %cst1_i64_111 = spirv.Constant 1 : i64
-          %97 = spirv.AccessChain %37[%cst0_i64_109, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %97 = spirv.AccessChain %10[%cst0_i64_109, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %97, %96 : f32
           %98 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%98 : i64)
@@ -485,7 +485,7 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_88 = spirv.Constant 0 : i64
           %cst0_i64_89 = spirv.Constant 0 : i64
           %cst1_i64_90 = spirv.Constant 1 : i64
-          %76 = spirv.AccessChain %20[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %76 = spirv.AccessChain %5[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %76, %cst_f32 : f32
           %77 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%77 : i64)
@@ -510,12 +510,12 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
             %cst0_i64_94 = spirv.Constant 0 : i64
             %cst0_i64_95 = spirv.Constant 0 : i64
             %cst1_i64_96 = spirv.Constant 1 : i64
-            %88 = spirv.AccessChain %10[%cst0_i64_94, %87] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+            %88 = spirv.AccessChain %4[%cst0_i64_94, %87] : !spirv.ptr<!spirv.struct<(!spirv.array<9 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
             %89 = spirv.Load "Function" %88 : f32
             %cst0_i64_97 = spirv.Constant 0 : i64
             %cst0_i64_98 = spirv.Constant 0 : i64
             %cst1_i64_99 = spirv.Constant 1 : i64
-            %90 = spirv.AccessChain %37[%cst0_i64_97, %83] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+            %90 = spirv.AccessChain %10[%cst0_i64_97, %83] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
             %91 = spirv.Load "Function" %90 : f32
             %92 = spirv.FMul %89, %91 : f32
             %93 = spirv.FAdd %84, %92 : f32
@@ -529,13 +529,13 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_88 = spirv.Constant 0 : i64
           %cst0_i64_89 = spirv.Constant 0 : i64
           %cst1_i64_90 = spirv.Constant 1 : i64
-          %78 = spirv.AccessChain %20[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %78 = spirv.AccessChain %5[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %79 = spirv.Load "Function" %78 : f32
           %80 = spirv.FAdd %79, %77 : f32
           %cst0_i64_91 = spirv.Constant 0 : i64
           %cst0_i64_92 = spirv.Constant 0 : i64
           %cst1_i64_93 = spirv.Constant 1 : i64
-          %81 = spirv.AccessChain %20[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %81 = spirv.AccessChain %5[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %81, %80 : f32
           %82 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%82 : i64)
@@ -557,12 +557,12 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_91 = spirv.Constant 0 : i64
           %cst0_i64_92 = spirv.Constant 0 : i64
           %cst1_i64_93 = spirv.Constant 1 : i64
-          %79 = spirv.AccessChain %20[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %79 = spirv.AccessChain %5[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %80 = spirv.Load "Function" %79 : f32
           %cst0_i64_94 = spirv.Constant 0 : i64
           %cst0_i64_95 = spirv.Constant 0 : i64
           %cst1_i64_96 = spirv.Constant 1 : i64
-          %81 = spirv.AccessChain %9[%cst0_i64_94, %78] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %81 = spirv.AccessChain %3[%cst0_i64_94, %78] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %81, %80 : f32
           %82 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%82 : i64)
@@ -578,12 +578,12 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_88 = spirv.Constant 0 : i64
           %cst0_i64_89 = spirv.Constant 0 : i64
           %cst1_i64_90 = spirv.Constant 1 : i64
-          %76 = spirv.AccessChain %9[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %76 = spirv.AccessChain %3[%cst0_i64_88, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %77 = spirv.Load "Function" %76 : f32
           %cst0_i64_91 = spirv.Constant 0 : i64
           %cst0_i64_92 = spirv.Constant 0 : i64
           %cst1_i64_93 = spirv.Constant 1 : i64
-          %78 = spirv.AccessChain %8[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %78 = spirv.AccessChain %2[%cst0_i64_91, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           spirv.Store "Function" %78, %77 : f32
           %79 = spirv.IAdd %74, %cst1_i64 : i64
           spirv.Branch ^bb1(%79 : i64)
@@ -625,21 +625,15 @@ spirv.module @__spv__imp_kernel_kernel Logical GLSL450 requires #spirv.vce<v1.0,
           %cst0_i64_100 = spirv.Constant 0 : i64
           %cst0_i64_101 = spirv.Constant 0 : i64
           %cst1_i64_102 = spirv.Constant 1 : i64
-          %90 = spirv.AccessChain %8[%cst0_i64_100, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
+          %90 = spirv.AccessChain %2[%cst0_i64_100, %74] : !spirv.ptr<!spirv.struct<(!spirv.array<3 x f32>)>, Function>, i64, i64 -> !spirv.ptr<f32, Function>
           %91 = spirv.Load "Function" %90 : f32
           %cst0_i64_103 = spirv.Constant 0 : i64
           %cst0_i64_104 = spirv.Constant 0 : i64
           %cst1_i64_105 = spirv.Constant 1 : i64
           %92 = spirv.AccessChain %imp_kernel_kernel_arg_14_addr[%cst0_i64_103, %89] : !spirv.ptr<!spirv.struct<(!spirv.rtarray<f32, stride=4> [0])>, StorageBuffer>, i64, i64 -> !spirv.ptr<f32, StorageBuffer>
-          %93 = spirv.Load "StorageBuffer" %92 : f32
-          %94 = spirv.FAdd %93, %91 : f32
-          %cst0_i64_106 = spirv.Constant 0 : i64
-          %cst0_i64_107 = spirv.Constant 0 : i64
-          %cst1_i64_108 = spirv.Constant 1 : i64
-          %95 = spirv.AccessChain %imp_kernel_kernel_arg_14_addr[%cst0_i64_106, %89] : !spirv.ptr<!spirv.struct<(!spirv.rtarray<f32, stride=4> [0])>, StorageBuffer>, i64, i64 -> !spirv.ptr<f32, StorageBuffer>
-          spirv.Store "StorageBuffer" %95, %94 : f32
-          %96 = spirv.IAdd %74, %cst1_i64 : i64
-          spirv.Branch ^bb1(%96 : i64)
+          %93 = spirv.EXT.AtomicFAdd <Device> <AcquireRelease|UniformMemory> %92, %91 : !spirv.ptr<f32, StorageBuffer>
+          %94 = spirv.IAdd %74, %cst1_i64 : i64
+          spirv.Branch ^bb1(%94 : i64)
         ^bb3:  // pred: ^bb1
           spirv.mlir.merge
         }

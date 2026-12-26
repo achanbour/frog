@@ -7,11 +7,16 @@ GEM = {
 }
 
 mesh = UnitSquareMesh(1, 1)
+x, y = SpatialCoordinate(mesh)
 V = FunctionSpace(mesh, "DG", 1)
 f = Function(V)
+f.interpolate(x + y)
+
 v = TestFunction(V)
 form = f * v * dx
 
 gpu = op3.MetalGPU()
 with op3.offloading(gpu):
-    assemble(form, **GEM)
+    b = assemble(form, **GEM)
+
+print(b.dat.data_ro)
